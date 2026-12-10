@@ -1,0 +1,83 @@
+{
+	"formatVersion": 3,
+	"modifications": [
+		{
+			"modification": "patchAclSchema",
+			"patch": [
+				{
+					"op": "add",
+					"path": "/roles/public/entities/Player",
+					"value": {
+						"predicates": {},
+						"operations": {
+							"read": {
+								"id": true,
+								"firstname": true,
+								"surname": true,
+								"nickname": true,
+								"image": true,
+								"teams": true
+							}
+						}
+					}
+				},
+				{
+					"op": "add",
+					"path": "/roles/public/entities/Match",
+					"value": {
+						"predicates": {},
+						"operations": {
+							"read": {
+								"id": true,
+								"playerHome": true,
+								"playerAway": true,
+								"publishAt": true
+							},
+							"create": {
+								"id": true,
+								"playerHome": true,
+								"playerAway": true,
+								"publishAt": true
+							}
+						}
+					}
+				},
+				{
+					"op": "add",
+					"path": "/roles/public/entities/MatchTeam",
+					"value": {
+						"predicates": {},
+						"operations": {
+							"read": {
+								"id": true,
+								"matchPlayerHome": true,
+								"matchPlayerAway": true,
+								"player": true,
+								"score": true
+							},
+							"create": {
+								"id": true,
+								"matchPlayerHome": true,
+								"matchPlayerAway": true,
+								"player": true,
+								"score": true
+							}
+						}
+					}
+				},
+				{
+					"op": "remove",
+					"path": "/roles/public/entities/ContactMessage/operations/update"
+				},
+				{
+					"op": "remove",
+					"path": "/roles/public/entities/ContactMessage/operations/read"
+				},
+				{
+					"op": "remove",
+					"path": "/roles/public/entities/ContactMessage/operations/delete"
+				}
+			]
+		}
+	]
+}
