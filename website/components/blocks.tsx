@@ -1,8 +1,6 @@
 import { useCallback, useState } from 'react'
-import { clientSideFetch } from '../lib/graphql/gqlfetch'
-import createMessage from '../lib/graphql/mutations/createMessage'
-import RichTextRenderer from './richTextRenderer'
 import Link from './link'
+import RichTextRenderer from './richTextRenderer'
 
 type ReferenceProps = {
 	id: string,
@@ -145,15 +143,23 @@ function ContactSection({ primaryText, content }) {
 		const formData = new FormData(event.target)
 		const data = Object.fromEntries(formData)
 
-		const { errors, data: submitData } = await clientSideFetch(createMessage, { data })
-		setSubmitState(errors)
+		try {
+			const { errors, data: submitData } = await fetch('/api/contact', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(data),
+			}).then(r => r.json())
 
-		if (errors) {
-			setSubmitState(submitData)
-		} else if (!submitData.createContactMessage.validation.valid) {
-			setSubmitState(submitData.createContactMessage.validation.errors)
-		} else {
-			setSubmitState([{ message: 'Message sent.' }])
+			if (errors) {
+				setSubmitState(errors)
+			} else if (!submitData.createContactMessage.validation.valid) {
+				setSubmitState(submitData.createContactMessage.validation.errors)
+			} else {
+				setSubmitState([{ message: 'Message sent.' }])
+				event.target.reset()
+			}
+		} catch {
+			setSubmitState([{ message: 'Zprávu se nepodařilo odeslat.' }])
 		}
 	}, [])
 

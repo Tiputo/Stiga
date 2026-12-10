@@ -1,8 +1,7 @@
 import clsx from 'clsx';
-import React, { useCallback, useState } from 'react';
-import { clientSideFetch } from '../lib/graphql/gqlfetch';
-import createMatch from '../lib/graphql/mutations/createMatch';
+import { useCallback, useState } from 'react';
 import style from '../styles/AddMatchForm.module.sass';
+
 export default function AddMatchForm(props: any) {
 
     const listPlayer = props.listPlayer
@@ -10,13 +9,22 @@ export default function AddMatchForm(props: any) {
     const [submitState, setSubmitState] = useState<any>(null)
 
     const submitForm = useCallback(async (event, data) => {
-        const { errors, data: submitData } = await clientSideFetch(createMatch(data.playerHomeId as string, parseInt(data.playerHomeScore as string), data.playerAwayId as string, parseInt(data.playerAwayScore as string)))
-        if (errors) {
-            console.error(errors)
+        try {
+            const { errors } = await fetch('/api/addMatchForm', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data),
+            }).then(r => r.json())
+
+            if (errors) {
+                console.error(errors)
+                setSubmitState([{ message: 'Zápas nemůže být vytvořen.', ok: false }])
+            } else {
+                setSubmitState([{ message: 'Zápas vytvořen.', ok: true }])
+                event.target.reset();
+            }
+        } catch {
             setSubmitState([{ message: 'Zápas nemůže být vytvořen.', ok: false }])
-        } else {
-            setSubmitState([{ message: 'Zápas vytvořen.', ok: true }])
-            event.target.reset();
         }
     }, [])
 

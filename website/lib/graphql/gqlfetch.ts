@@ -1,14 +1,12 @@
-export async function serverSideFetch(query: any, variables?: any) {
-	const response = await fetch(process.env.NEXT_PUBLIC_API_URL ?? '', {
+export async function serverSideFetch(query: string, variables?: any) {
+	const response = await fetch(process.env.CONTEMBER_API_URL!, {
 		method: 'POST',
-		mode: 'cors',
 		headers: {
 			'Content-Type': 'application/json',
-			'Authorization': `Bearer ${process.env.NEXT_PUBLIC_TOKEN}`
+			Authorization: `Bearer ${process.env.CONTEMBER_TOKEN}`,
 		},
-		body: JSON.stringify({ query, variables })
+		body: JSON.stringify({ query, variables }),
 	})
-
 	return response.json()
 }
 

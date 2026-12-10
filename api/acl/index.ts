@@ -1,5 +1,5 @@
-import { PermissionsBuilder } from '@contember/schema-definition'
 import { Acl, Model } from '@contember/schema'
+import { PermissionsBuilder } from '@contember/schema-definition'
 import { allField, readOnly } from './helpers'
 
 const aclFactory = (model: Model.Schema): Acl.Schema => ({
@@ -37,10 +37,7 @@ const aclFactory = (model: Model.Schema): Acl.Schema => ({
 				ContactMessage: {
 					predicates: {},
 					operations: {
-						read: allField(model, 'ContactMessage', true),
 						create: allField(model, 'ContactMessage', true),
-						update: allField(model, 'ContactMessage', false),
-						delete: false,
 					},
 				},
 				Content: {
@@ -114,7 +111,25 @@ const aclFactory = (model: Model.Schema): Acl.Schema => ({
 				Setting: {
 					predicates: {},
 					operations: readOnly(model, 'Setting', true),
-				}
+				},
+				Player: {
+					predicates: {},
+					operations: readOnly(model, 'Player', true),
+				},
+				Match: {
+					predicates: {},
+					operations: {
+						read: allField(model, 'Match', true),
+						create: allField(model, 'Match', true),
+					},
+				},
+				MatchTeam: {
+					predicates: {},
+					operations: {
+						read: allField(model, 'MatchTeam', true),
+						create: allField(model, 'MatchTeam', true),
+					},
+				},
 			},
 		},
 	},
