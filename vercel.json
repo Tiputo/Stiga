@@ -1,6 +1,5 @@
 {
     "framework": "vite",
     "buildCommand": "npm run build-admin",
-    "outputDirectory": "admin/dist",
-    "functions": {}
+    "outputDirectory": "admin/dist"
 }
