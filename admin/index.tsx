@@ -7,9 +7,10 @@ import './index.css'
 const apiBaseUrl = import.meta.env.VITE_CONTEMBER_ADMIN_API_BASE_URL
 const project = import.meta.env.VITE_CONTEMBER_ADMIN_PROJECT_NAME
 const loginToken = '0000000000000000000000000000000000000000'
+const isLoggedIn = Boolean(window.localStorage.getItem('contember_session_token'))
 
 runReactApp(
-	window.location.pathname === '/login' ? (
+	!isLoggedIn ? (
 		<LoginEntrypoint
 			apiBaseUrl={apiBaseUrl}
 			loginToken={loginToken}
