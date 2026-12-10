@@ -1,13 +1,10 @@
 {
-    "version": 2,
-    "builds": [
+    "buildCommand": "npm run build-admin",
+    "outputDirectory": "admin/dist",
+    "rewrites": [
         {
-            "src": "package.json",
-            "use": "@vercel/static-build",
-            "config": {
-                "buildCommand": "npm run build-admin",
-                "outputDirectory": "admin/dist"
-            }
+            "source": "/(.*)",
+            "destination": "/index.html"
         }
     ]
 }
